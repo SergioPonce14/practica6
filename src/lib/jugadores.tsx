@@ -23,3 +23,6 @@ export function getListaJugadores() {
     }));
 }
 
+export function getJugador(slug: string): Jugador | undefined {
+    return getJugadores().find((jugador) => jugador.slug === slug);
+}
