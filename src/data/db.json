@@ -1,0 +1,40 @@
+{
+  "jugadores": [
+    {
+      "id": 1,
+      "slug": "unai-simon",
+      "nombre": "Unai Simón",
+      "dorsal": 1,
+      "posicion": "Portero",
+      "goles": 0,
+      "partidos": 28
+    },
+    {
+      "id": 2,
+      "slug": "pau-cubarsi",
+      "nombre": "Pau Cubarsí",
+      "dorsal": 4,
+      "posicion": "Defensa",
+      "goles": 1,
+      "partidos": 30
+    },
+    {
+      "id": 3,
+      "slug": "pedri-gonzalez",
+      "nombre": "Pedri González",
+      "dorsal": 8,
+      "posicion": "Centrocampista",
+      "goles": 6,
+      "partidos": 31
+    },
+    {
+      "id": 4,
+      "slug": "nico-williams",
+      "nombre": "Nico Williams",
+      "dorsal": 11,
+      "posicion": "Delantero",
+      "goles": 12,
+      "partidos": 29
+    }
+  ]
+}
