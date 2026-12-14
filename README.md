@@ -1,36 +1,17 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mi Club FC · Gestión de Plantilla
 
-## Getting Started
+Misión M6 · Boss Final (Next.js App Router) — Web Development I.
 
-First, run the development server:
+## Cómo probarlo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Ejecuta npm install y arranca el proyecto con npm run dev .
+En la portada  se muestran las estadísticas globales del club obtenidas desde la API propia. Desde el menú superior puedes entrar en plantilla para ver el listado de jugadores y el formulario para fichar nuevos jugadores: si lo envías vacío devuelve un error 400 y si metes nombre, dorsal y posición lo crea (201) y refresca la lista al momento. Pinchando en cualquier jugador entras a su ficha  si escribes una ruta inventada como  muestra la página not-found.tsx con estado 404 .
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Uso de IA
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Usé Gemini como pareja de programación para resolver dudas  de Next.js 16 (cómo separar Server y Client , globalThis y la estructura de los Route Handlers ). A mano organicé el proyecto paso a paso, definí los datos de db.json, la lógica de jugadores.ts, . Ejemplos de prompts : "En plantilla cómo muestro los jugadores del db.json" y "POST /api/jugadores me devuelve 405 (Method Not Allowed), ¿dónde puede estar el error?". Verifiqué cada cambio probando las rutas en el navegador
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Autopsia
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. En src/app/layout.tsx saqué la barra de navegación al componente src/components/Menu.tsx con 'use client' para usar usePathname, dejando el layout raíz y las páginas como Server Components. Descarté poner 'use client' directamente en layout.tsx porque convierte la app en cliente.
+2. En src/lib/jugadores.ts guardé la lista en memoria en globalThis  en lugar de modificar directamente el array importado de db.json. 

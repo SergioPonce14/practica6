@@ -1,5 +1,11 @@
 import { notFound } from 'next/navigation';
-import { getJugador } from '@/lib/jugadores';
+import type { Jugador } from '@/lib/jugadores';
+
+export const dynamic = 'force-dynamic';
+
+const baseUrl = process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : 'http://localhost:3000';
 
 export default async function JugadorPage({
   params,
@@ -7,11 +13,19 @@ export default async function JugadorPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const jugador = getJugador(slug);
+  const res = await fetch(`${baseUrl}/api/jugadores/${slug}`, {
+    cache: 'no-store',
+  });
 
-  if (!jugador) {
+  if (res.status === 404) {
     notFound();
   }
+
+  if (!res.ok) {
+    throw new Error('No se pudo cargar el jugador');
+  }
+
+  const jugador: Jugador = await res.json();
 
   return (
     <div className="space-y-2">
