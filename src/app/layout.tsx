@@ -1,4 +1,4 @@
-import Menu from '@/components/Enlace';
+import Menu from '@/components/Menu';
 import './globals.css';
 
 export const metadata = {
