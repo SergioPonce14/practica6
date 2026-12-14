@@ -14,4 +14,6 @@ Usé Gemini como pareja de programación para resolver dudas  de Next.js 16 (có
 ## Autopsia
 
 1. En src/app/layout.tsx saqué la barra de navegación al componente src/components/Menu.tsx con 'use client' para usar usePathname, dejando el layout raíz y las páginas como Server Components. Descarté poner 'use client' directamente en layout.tsx porque convierte la app en cliente.
-2. En src/lib/jugadores.ts guardé la lista en memoria en globalThis  en lugar de modificar directamente el array importado de db.json. 
+2. En src/lib/jugadores.ts guardé la lista en memoria en globalThis  en lugar de modificar directamente el array importado de db.json.
+
+link vercel: https://practica6-sable.vercel.app 
