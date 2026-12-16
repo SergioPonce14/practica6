@@ -49,3 +49,7 @@ export function anadirJugador(datos: {
   listaJugadores.push(nuevoJugador);
   return nuevoJugador;
 }
+
+export function resetJugadores() {
+  globalStore.jugadores = undefined;
+}
